@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,70 +6,138 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Panel de administración del Museo Interactivo">
   <title>Museo Interactivo | Gestión de exposiciones</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="estilos.css">
 </head>
+
 <body>
+
   <header class="encabezado">
     <a class="marca" href="#inicio" aria-label="Museo Interactivo, inicio">
       <span class="marca-icono">M</span>
-      <span><strong>MUSEO</strong><small>INTERACTIVO</small></span>
+      <span>
+        <strong>MUSEO</strong>
+        <small>INTERACTIVO</small>
+      </span>
     </a>
+
     <nav class="navegacion">
       <a class="activo" href="#inicio">Panel</a>
       <a href="#formulario">Administrar</a>
       <a href="#coleccion">Exposiciones</a>
     </nav>
-    <span class="estado-servidor"><i></i> Sistema de gestión</span>
+
+    <span class="estado-servidor">
+      <i></i> Sistema de gestión
+    </span>
   </header>
 
   <main id="inicio">
+
+    <!-- PORTADA -->
     <section class="portada">
       <div class="portada-texto">
         <p class="sobre-titulo">CULTURA · ARTE · HISTORIA</p>
-        <h1>Administra las<br><em>exposiciones</em></h1>
-        <p class="portada-descripcion">Gestiona el catálogo del museo, registra nuevas muestras y mantén actualizada la información de cada exposición.</p>
-        <a class="boton boton-claro" href="#formulario">＋ Nueva exposición</a>
+
+        <h1>
+          Administra las<br>
+          <em>exposiciones</em>
+        </h1>
+
+        <p class="portada-descripcion">
+          Gestiona el catálogo del museo, registra nuevas muestras
+          y mantén actualizada la información de cada exposición.
+        </p>
+
+        <a class="boton boton-claro" href="#formulario">
+          ＋ Nueva exposición
+        </a>
       </div>
+
       <div class="portada-sello" aria-hidden="true">
-        <span>DESCUBRE</span><strong>EL ARTE</strong><span>QUE NOS CONECTA</span>
+        <span>DESCUBRE</span>
+        <strong>EL ARTE</strong>
+        <span>QUE NOS CONECTA</span>
       </div>
     </section>
 
+    <!-- RESUMEN DEL CATÁLOGO -->
     <section class="resumen" aria-label="Resumen del catálogo">
+
       <article class="tarjeta-resumen">
         <span class="resumen-icono">▧</span>
-        <div><p>Exposiciones registradas</p><strong id="totalExposiciones">0</strong></div>
+        <div>
+          <p>Exposiciones registradas</p>
+          <strong id="totalExposiciones">0</strong>
+        </div>
       </article>
+
       <article class="tarjeta-resumen">
         <span class="resumen-icono">◈</span>
-        <div><p>Categorías disponibles</p><strong id="totalCategorias">0</strong></div>
+        <div>
+          <p>Categorías disponibles</p>
+          <strong id="totalCategorias">0</strong>
+        </div>
       </article>
+
       <article class="tarjeta-resumen">
         <span class="resumen-icono">↻</span>
-        <div><p>Estado del catálogo</p><strong class="texto-estado" id="estadoCatalogo">Conectando...</strong></div>
+        <div>
+          <p>Estado del catálogo</p>
+          <strong class="texto-estado" id="estadoCatalogo">
+            Conectando...
+          </strong>
+        </div>
       </article>
+
     </section>
 
+    <!-- FORMULARIO DE ADMINISTRACIÓN -->
     <section class="seccion-admin" id="formulario">
+
       <div class="titulo-seccion">
-        <div><p class="sobre-titulo">PANEL DE CONTROL</p><h2 id="tituloFormulario">Registrar exposición</h2></div>
+        <div>
+          <p class="sobre-titulo">PANEL DE CONTROL</p>
+          <h2 id="tituloFormulario">Registrar exposición</h2>
+        </div>
+
         <span class="etiqueta">GESTIÓN CRUD</span>
       </div>
 
       <div class="panel-formulario">
+
         <form id="formExposicion" novalidate>
+
           <input type="hidden" id="exposicionId">
+
           <div class="campos-grid">
+
             <div class="campo campo-completo">
-              <label for="titulo">Título de la exposición <span>*</span></label>
-              <input id="titulo" name="titulo" type="text" maxlength="150" placeholder="Ej. La historia del arte mexicano" required>
+              <label for="titulo">
+                Título de la exposición <span>*</span>
+              </label>
+
+              <input
+                id="titulo"
+                name="titulo"
+                type="text"
+                maxlength="150"
+                placeholder="Ej. La historia del arte mexicano"
+                required
+              >
+
               <small class="error-campo" id="errorTitulo"></small>
             </div>
+
             <div class="campo">
-              <label for="categoria">Categoría <span>*</span></label>
+              <label for="categoria">
+                Categoría <span>*</span>
+              </label>
+
               <select id="categoria" name="categoria" required>
                 <option value="">Selecciona una categoría</option>
                 <option>Arte</option>
@@ -79,58 +148,225 @@
                 <option>Fotografía</option>
                 <option>Otra</option>
               </select>
+
               <small class="error-campo" id="errorCategoria"></small>
             </div>
+
             <div class="campo">
-              <label for="imagen">URL de imagen <small>(opcional)</small></label>
-              <input id="imagen" name="imagen" type="url" placeholder="https://ejemplo.com/imagen.jpg">
-              <small class="ayuda">Puedes dejar este campo vacío.</small>
+              <label for="imagen">
+                URL de imagen <small>(opcional)</small>
+              </label>
+
+              <input
+                id="imagen"
+                name="imagen"
+                type="url"
+                placeholder="https://ejemplo.com/imagen.jpg"
+              >
+
+              <small class="ayuda">
+                Puedes dejar este campo vacío.
+              </small>
             </div>
+
             <div class="campo campo-completo">
-              <label for="descripcion">Descripción <span>*</span></label>
-              <textarea id="descripcion" name="descripcion" rows="4" maxlength="1000" placeholder="Describe brevemente esta exposición..." required></textarea>
+              <label for="descripcion">
+                Descripción <span>*</span>
+              </label>
+
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="4"
+                maxlength="1000"
+                placeholder="Describe brevemente esta exposición..."
+                required
+              ></textarea>
+
               <small class="error-campo" id="errorDescripcion"></small>
             </div>
+
           </div>
+
           <div class="acciones-formulario">
-            <button class="boton boton-principal" type="submit" id="btnGuardar">Guardar exposición</button>
-            <button class="boton boton-secundario oculto" type="button" id="btnCancelar">Cancelar edición</button>
-            <span class="nota-obligatorios">* Campos obligatorios</span>
+            <button
+              class="boton boton-principal"
+              type="submit"
+              id="btnGuardar"
+            >
+              Guardar exposición
+            </button>
+
+            <button
+              class="boton boton-secundario oculto"
+              type="button"
+              id="btnCancelar"
+            >
+              Cancelar edición
+            </button>
+
+            <span class="nota-obligatorios">
+              * Campos obligatorios
+            </span>
           </div>
+
         </form>
+
       </div>
     </section>
 
+    <!-- CATÁLOGO DE EXPOSICIONES -->
     <section class="seccion-coleccion" id="coleccion">
+
       <div class="titulo-seccion titulo-coleccion">
-        <div><p class="sobre-titulo">CATÁLOGO DEL MUSEO</p><h2>Exposiciones registradas</h2></div>
-        <button class="boton boton-secundario" type="button" id="btnActualizar">↻ Actualizar lista</button>
+
+        <div>
+          <p class="sobre-titulo">CATÁLOGO DEL MUSEO</p>
+          <h2>Exposiciones registradas</h2>
+        </div>
+
+        <button
+          class="boton boton-secundario"
+          type="button"
+          id="btnActualizar"
+        >
+          ↻ Actualizar lista
+        </button>
+
       </div>
 
+      <!-- HERRAMIENTAS DE BÚSQUEDA -->
       <div class="barra-herramientas">
+
         <div class="busqueda">
           <span>⌕</span>
-          <input id="buscarExposicion" type="search" placeholder="Buscar por título, categoría o ID..." aria-label="Buscar exposiciones">
+
+          <input
+            id="buscarExposicion"
+            type="search"
+            placeholder="Buscar por título, categoría o ID..."
+            aria-label="Buscar exposiciones"
+          >
         </div>
+
         <div class="buscar-id">
-          <input id="buscarId" type="number" min="1" step="1" placeholder="Buscar por ID" aria-label="ID de exposición">
-          <button class="boton boton-secundario" type="button" id="btnBuscarId">Buscar ID</button>
+
+          <input
+            id="buscarId"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Buscar por ID"
+            aria-label="ID de exposición"
+          >
+
+          <button
+            class="boton boton-secundario"
+            type="button"
+            id="btnBuscarId"
+          >
+            Buscar ID
+          </button>
+
         </div>
+
       </div>
 
-      <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+      <!-- MENSAJES DEL SISTEMA -->
+      <div
+        id="mensaje"
+        class="mensaje"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- TARJETAS DE EXPOSICIONES -->
       <div id="contenedorExposiciones" class="rejilla-exposiciones">
         <div class="cargando">Cargando exposiciones...</div>
       </div>
+
       <p class="pie-catalogo" id="contadorResultados"></p>
+
     </section>
+
+    <!-- VENTANA EMERGENTE DE INFORMACIÓN DE LA OBRA -->
+    <div
+      id="modalExposicion"
+      class="modal-exposicion"
+      aria-hidden="true"
+      role="presentation"
+    >
+
+      <div
+        class="modal-contenido"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitulo"
+        aria-describedby="modalDescripcion"
+      >
+
+        <!-- BOTÓN PARA CERRAR -->
+        <button
+          type="button"
+          class="modal-cerrar"
+          id="btnCerrarModal"
+          aria-label="Cerrar ventana"
+        >
+          &times;
+        </button>
+
+        <!-- IMAGEN DE LA OBRA -->
+        <div class="modal-imagen">
+          <img
+            id="modalImagen"
+            src=""
+            alt="Imagen de la exposición"
+          >
+        </div>
+
+        <!-- INFORMACIÓN COMPLETA -->
+        <div class="modal-informacion">
+
+          <span
+            id="modalCategoria"
+            class="modal-categoria"
+          ></span>
+
+          <h2 id="modalTitulo"></h2>
+
+          <p id="modalDescripcion"></p>
+
+          <small id="modalId"></small>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </main>
 
+  <!-- PIE DE PÁGINA -->
   <footer class="pie">
-    <a class="marca marca-pie" href="#inicio"><span class="marca-icono">M</span><span><strong>MUSEO</strong><small>INTERACTIVO</small></span></a>
-    <p>© 2026 Museo Interactivo · Administración de exposiciones</p>
+
+    <a class="marca marca-pie" href="#inicio">
+      <span class="marca-icono">M</span>
+
+      <span>
+        <strong>MUSEO</strong>
+        <small>INTERACTIVO</small>
+      </span>
+    </a>
+
+    <p>
+      © 2026 Museo Interactivo · Administración de exposiciones
+    </p>
+
     <a href="#inicio">Volver arriba ↑</a>
+
   </footer>
+
   <script src="app.js"></script>
+
 </body>
 </html>

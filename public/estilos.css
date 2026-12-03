@@ -766,3 +766,201 @@ button {
     text-align: center;
   }
 }
+
+.modal-exposicion {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 25px;
+  background: rgba(20, 29, 36, 0.78);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  overflow-y: auto;
+  backdrop-filter: blur(5px);
+}
+
+/* Mostrar ventana */
+.modal-exposicion.activo {
+  display: flex;
+  animation: aparecerModal 0.25s ease;
+}
+
+/* Contenedor principal */
+.modal-contenido {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Imagen de la exposición */
+.modal-imagen {
+  min-height: 420px;
+  background: #e9e1d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-imagen img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  max-height: 650px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Información de la obra */
+.modal-informacion {
+  padding: 55px 35px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  overflow-y: auto;
+}
+
+.modal-categoria {
+  margin-bottom: 15px;
+  padding: 6px 12px;
+
+  border: 1px solid #dfc99f;
+  border-radius: 20px;
+
+  background: #f8f1e5;
+  color: #98713d;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.modal-informacion h2 {
+  margin-bottom: 20px;
+
+  color: var(--azul);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 1.3;
+}
+
+.modal-informacion p {
+  color: #64686b;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.modal-informacion small {
+  margin-top: 25px;
+  padding-top: 15px;
+
+  width: 100%;
+  border-top: 1px solid var(--borde);
+
+  color: var(--gris);
+  font-size: 12px;
+}
+
+/* Botón para cerrar */
+.modal-cerrar {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--azul);
+  color: white;
+
+  font-size: 27px;
+  line-height: 1;
+
+  display: grid;
+  place-items: center;
+
+  transition: background 0.2s, transform 0.2s;
+}
+
+.modal-cerrar:hover {
+  background: var(--rojo);
+  transform: rotate(90deg);
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+body.modal-abierto {
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .modal-exposicion {
+    padding: 15px;
+  }
+
+  .modal-contenido {
+    max-width: 480px;
+    max-height: 92vh;
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .modal-imagen {
+    min-height: 230px;
+    max-height: 280px;
+  }
+
+  .modal-imagen img {
+    min-height: 230px;
+    max-height: 280px;
+  }
+
+  .modal-informacion {
+    padding: 30px 25px;
+    overflow-y: visible;
+  }
+
+  .modal-informacion h2 {
+    font-size: 27px;
+  }
+
+  .modal-informacion p {
+    font-size: 14px;
+  }
+
+  .modal-cerrar {
+    top: 10px;
+    right: 10px;
+  }
+}
